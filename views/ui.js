@@ -21,7 +21,7 @@ export function initAppShell({ activePage = 'dashboard', isRoot = false } = {}) 
       <li class="nav-item">
         <a
           href="${href}"
-          class="nav-link px-3 py-1 rounded-2 small ${isCurrent ? 'active bg-brand fw-semibold' : 'text-body-secondary'}"
+          class="nav-link px-3 py-1 rounded-2 small ${isCurrent ? 'active bg-brand fw-semibold' : 'text-secondary'}"
           ${isCurrent ? 'aria-current="page"' : ''}
         >${escapeHtml(item.label)}</a>
       </li>
@@ -31,9 +31,9 @@ export function initAppShell({ activePage = 'dashboard', isRoot = false } = {}) 
   const homeHref = isRoot ? './index.html' : '../index.html';
 
   headerSlot.innerHTML = `
-    <nav class="navbar navbar-expand-lg navbar-dark app-topbar py-2">
+    <nav class="navbar navbar-expand-lg navbar-light app-topbar py-2">
       <div class="container">
-        <a href="${homeHref}" class="navbar-brand fw-semibold text-body fs-6 d-flex align-items-center gap-2">
+        <a href="${homeHref}" class="navbar-brand fw-semibold text-dark fs-6 d-flex align-items-center gap-2">
           <span class="d-inline-flex align-items-center justify-content-center rounded-2 bg-brand fw-bold" style="width:28px;height:28px;font-size:0.78rem;">PA</span>
           <span>Portal Académico</span>
         </a>
@@ -191,7 +191,7 @@ export function renderTable(
   container.innerHTML = `
     <div class="table-responsive">
       <table class="table table-hover align-middle mb-0">
-        <thead>
+        <thead class="table-light">
           <tr>
             ${headHtml}
             ${hasActions ? '<th scope="col">Acciones</th>' : ''}

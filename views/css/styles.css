@@ -1,18 +1,18 @@
 /* =========================================================
-   1. TEMA OSCURO OXFORD NAVY + ESMERALDA
+   1. PALETA UNIVERSITARIA CLÁSICA (Oxford Blue + Warm Cream)
    ========================================================= */
 :root {
-  --bg: #0f213a;
-  --surface: #162b49;
-  --border: #26436d;
-  --border-strong: #345687;
-  --text: #eef2f6;
-  --text-muted: #9fb3c8;
-  --accent: #10b981;
-  --accent-hover: #059669;
-  --danger: #ef4444;
-  --success: #22c55e;
-  --info: #38bdf8;
+  --bg: #f9f8f6;
+  --surface: #ffffff;
+  --border: #e6e2de;
+  --border-strong: #d4cec7;
+  --text: #2c2a29;
+  --text-muted: #706a63;
+  --accent: #002147;
+  --accent-hover: #1d3557;
+  --danger: #991b1b;
+  --success: #065f46;
+  --info: #1e40af;
 }
 
 .app-light-body {
@@ -26,20 +26,19 @@ h1, h2, h3, h4, .navbar-brand, th {
 }
 
 .app-topbar {
-  background-color: #0a192f;
+  background-color: var(--surface);
   border-bottom: 1px solid var(--border);
 }
 
 .bg-brand {
   background-color: var(--accent) !important;
-  color: #052e16 !important;
+  color: #ffffff !important;
 }
 
 .btn-brand {
   background-color: var(--accent);
   border-color: var(--accent);
-  color: #052e16;
-  font-weight: 600;
+  color: #ffffff;
 }
 
 .btn-brand:hover {
@@ -59,8 +58,7 @@ h1, h2, h3, h4, .navbar-brand, th {
    ========================================================= */
 .table > :not(caption) > * > * {
   padding: 0.75rem 1rem;
-  border-bottom-color: var(--border);
-  background-color: transparent;
+  border-bottom-color: #f1eeea;
 }
 
 .table thead th {
@@ -68,7 +66,7 @@ h1, h2, h3, h4, .navbar-brand, th {
   text-transform: uppercase;
   letter-spacing: 0.03em;
   color: var(--text-muted);
-  background-color: #12243e;
+  background-color: #faf9f7;
 }
 
 .sort-btn {
