@@ -1,4 +1,5 @@
 import { api } from '../models/api.js';
+import { getFullName } from '../models/relations.js';
 import { escapeHtml } from '../models/utils.js';
 import { badge, initAppShell, renderTable } from '../views/ui.js';
 
@@ -6,54 +7,64 @@ initAppShell({ activePage: 'dashboard', isRoot: true });
 
 const kpiGrid = document.getElementById('kpi-grid');
 const recentPrograms = document.getElementById('recent-programs');
+const recentInstructores = document.getElementById('recent-instructores');
 const serverStatus = document.getElementById('server-status');
 const btnRefresh = document.getElementById('btn-refresh');
 
-function renderKpis(data) {
-  const { programas, aprendices, instructores, cursos, matriculas, calificaciones } = data;
+function renderSummary(data) {
+  const { programas, aprendices, instructores } = data;
   const activePrograms = programas.filter((p) => p.estado === true).length;
   const activeAprendices = aprendices.filter((a) => a.estado === 'Activo').length;
   const activeInstructores = instructores.filter((i) => i.estado === true).length;
 
-  const cards = [
-    { href: './views/programas.html', label: 'Programas', icon: 'bi-journal-bookmark', value: programas.length, meta: `${activePrograms} activo(s)` },
-    { href: './views/aprendices.html', label: 'Aprendices', icon: 'bi-people', value: aprendices.length, meta: `${activeAprendices} activo(s)` },
-    { href: './views/instructores.html', label: 'Instructores', icon: 'bi-person-badge', value: instructores.length, meta: `${activeInstructores} activo(s)` },
-    { href: './views/cursos.html', label: 'Cursos', icon: 'bi-easel', value: cursos.length, meta: 'Próximamente' },
-    { href: './views/matriculas.html', label: 'Matrículas', icon: 'bi-card-checklist', value: matriculas.length, meta: 'Próximamente' },
-    { href: './views/calificaciones.html', label: 'Calificaciones', icon: 'bi-award', value: calificaciones.length, meta: 'Próximamente' },
+  const stats = [
+    { href: './views/programas.html', label: 'Programas', total: programas.length, sub: `${activePrograms} activos` },
+    { href: './views/aprendices.html', label: 'Aprendices', total: aprendices.length, sub: `${activeAprendices} activos` },
+    { href: './views/instructores.html', label: 'Instructores', total: instructores.length, sub: `${activeInstructores} activos` },
   ];
 
-  kpiGrid.innerHTML = cards
-    .map(
-      (c) => `
-      <div class="col-sm-6 col-lg-4">
-        <a href="${c.href}" class="card app-card shadow-sm h-100 text-decoration-none text-dark kpi-link">
-          <div class="card-body d-flex align-items-center justify-content-between p-3">
-            <div>
-              <div class="text-secondary small fw-medium">${escapeHtml(c.label)}</div>
-              <div class="fs-3 fw-bold lh-sm">${escapeHtml(c.value)}</div>
-              <div class="text-muted small">${escapeHtml(c.meta)}</div>
-            </div>
-            <i class="bi ${c.icon} fs-3 text-success"></i>
+  kpiGrid.innerHTML = `
+    <div class="row g-0">
+      ${stats
+        .map(
+          (s, idx) => `
+          <div class="col-md-4 ${idx < stats.length - 1 ? 'border-end' : ''}">
+            <a href="${s.href}" class="d-block p-3 p-md-4 text-decoration-none text-dark">
+              <div class="text-muted small mb-1">${escapeHtml(s.label)}</div>
+              <div class="d-flex align-items-baseline gap-2">
+                <span class="fs-3 fw-bold lh-1">${escapeHtml(s.total)}</span>
+                <span class="text-muted small">${escapeHtml(s.sub)}</span>
+              </div>
+            </a>
           </div>
-        </a>
-      </div>
-    `
-    )
-    .join('');
+        `
+        )
+        .join('')}
+    </div>
+  `;
 
   renderTable(
     recentPrograms,
     [
       { key: 'codigo', label: 'Código' },
       { key: 'nombre', label: 'Programa' },
-      { key: 'nivel', label: 'Nivel' },
       { key: 'estado', label: 'Estado', render: (r) => badge(r.estado ? 'Activo' : 'Inactivo', r.estado ? 'success' : 'danger') },
     ],
     programas.slice(-5).reverse(),
     [],
-    { emptyMessage: 'Aún no hay programas creados. Entra al módulo Programas para registrar el primero.' }
+    { emptyMessage: 'Sin programas registrados.' }
+  );
+
+  renderTable(
+    recentInstructores,
+    [
+      { key: 'nombres', label: 'Instructor', render: (r) => escapeHtml(getFullName(r)) },
+      { key: 'especialidad', label: 'Especialidad' },
+      { key: 'estado', label: 'Estado', render: (r) => badge(r.estado ? 'Activo' : 'Inactivo', r.estado ? 'success' : 'danger') },
+    ],
+    instructores.slice(-5).reverse(),
+    [],
+    { emptyMessage: 'Sin instructores registrados.' }
   );
 }
 
@@ -62,24 +73,21 @@ async function loadDashboard() {
   serverStatus.textContent = 'Conectando...';
 
   try {
-    const [programas, aprendices, instructores, cursos, matriculas, calificaciones] =
-      await Promise.all([
-        api.getAll('programas'),
-        api.getAll('aprendices'),
-        api.getAll('instructores'),
-        api.getAll('cursos'),
-        api.getAll('matriculas'),
-        api.getAll('calificaciones'),
-      ]);
+    const [programas, aprendices, instructores] = await Promise.all([
+      api.getAll('programas'),
+      api.getAll('aprendices'),
+      api.getAll('instructores'),
+    ]);
 
     serverStatus.className = 'badge rounded-pill bg-success-subtle text-success-emphasis';
     serverStatus.textContent = 'API conectada';
-    renderKpis({ programas, aprendices, instructores, cursos, matriculas, calificaciones });
+    renderSummary({ programas, aprendices, instructores });
   } catch {
     serverStatus.className = 'badge rounded-pill bg-danger-subtle text-danger-emphasis';
     serverStatus.textContent = 'API sin conexión';
     kpiGrid.innerHTML = '';
     recentPrograms.innerHTML = '';
+    recentInstructores.innerHTML = '';
   }
 }
 

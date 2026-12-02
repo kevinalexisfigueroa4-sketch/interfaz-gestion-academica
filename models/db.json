@@ -1,7 +1,88 @@
 {
-  "programas": [],
-  "aprendices": [],
-  "instructores": [],
+  "programas": [
+    {
+      "nombre": "Análisis y Desarrollo de Software",
+      "codigo": "ADSO-2281",
+      "nivel": "Tecnólogo",
+      "duracion": 27,
+      "estado": true,
+      "id": 1
+    },
+    {
+      "nombre": "Programación de Software",
+      "codigo": "PROG-2331",
+      "nivel": "Técnico",
+      "duracion": 15,
+      "estado": true,
+      "id": 2
+    },
+    {
+      "nombre": "Gestión de Redes de Datos",
+      "codigo": "GRD-2282",
+      "nivel": "Tecnólogo",
+      "duracion": 24,
+      "estado": true,
+      "id": 3
+    }
+  ],
+  "aprendices": [
+    {
+      "documento": "1001234567",
+      "nombres": "Laura Sofía",
+      "apellidos": "Martínez Gómez",
+      "programaId": 1,
+      "correo": "laura.martinez@correo.edu.co",
+      "telefono": "3004567890",
+      "fechaNacimiento": "2003-04-12",
+      "ciudad": "Bogotá",
+      "estado": "Activo",
+      "id": 1
+    },
+    {
+      "documento": "1002345678",
+      "nombres": "Carlos Andrés",
+      "apellidos": "Pérez Rojas",
+      "programaId": 2,
+      "correo": "carlos.perez@correo.edu.co",
+      "telefono": "3115678901",
+      "fechaNacimiento": "2001-09-25",
+      "ciudad": "Medellín",
+      "estado": "Activo",
+      "id": 2
+    },
+    {
+      "documento": "1003456789",
+      "nombres": "Valentina",
+      "apellidos": "López Castro",
+      "programaId": 3,
+      "correo": "valentina.lopez@correo.edu.co",
+      "telefono": "3206789012",
+      "fechaNacimiento": "2004-01-18",
+      "ciudad": "Cali",
+      "estado": "Activo",
+      "id": 3
+    }
+  ],
+  "instructores": [
+    {
+      "documento": "79123456",
+      "nombres": "Diego Fernando",
+      "apellidos": "Vargas Mendoza",
+      "correo": "diego.vargas@institucion.edu.co",
+      "especialidad": "Desarrollo Web",
+      "estado": true,
+      "id": 1
+    },
+    {
+      "documento": "52987654",
+      "nombres": "Paula Andrea",
+      "apellidos": "Suárez Moreno",
+      "correo": "paula.suarez@institucion.edu.co",
+      "especialidad": "Bases de Datos",
+      "estado": true,
+      "id": 2
+    }
+  ],
   "cursos": [],
   "matriculas": [],
   "calificaciones": []

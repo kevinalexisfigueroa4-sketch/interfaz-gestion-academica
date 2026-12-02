@@ -21,9 +21,9 @@ export function initAppShell({ activePage = 'dashboard', isRoot = false } = {}) 
       <li class="nav-item">
         <a
           href="${href}"
-          class="nav-link px-3 rounded-2 ${isCurrent ? 'active bg-white text-dark fw-semibold' : 'text-white-50'}"
+          class="nav-link px-3 py-1 rounded-2 small ${isCurrent ? 'active bg-dark text-white fw-semibold' : 'text-secondary'}"
           ${isCurrent ? 'aria-current="page"' : ''}
-        ><i class="bi ${item.icon} me-1"></i>${escapeHtml(item.label)}</a>
+        >${escapeHtml(item.label)}</a>
       </li>
     `;
   }).join('');
@@ -31,10 +31,10 @@ export function initAppShell({ activePage = 'dashboard', isRoot = false } = {}) 
   const homeHref = isRoot ? './index.html' : '../index.html';
 
   headerSlot.innerHTML = `
-    <nav class="navbar navbar-expand-lg navbar-dark app-topbar shadow-sm">
+    <nav class="navbar navbar-expand-lg navbar-light app-topbar py-2">
       <div class="container">
-        <a href="${homeHref}" class="navbar-brand fw-semibold d-flex align-items-center gap-2">
-          <i class="bi bi-building-check"></i>
+        <a href="${homeHref}" class="navbar-brand fw-semibold text-dark fs-6 d-flex align-items-center gap-2">
+          <span class="d-inline-flex align-items-center justify-content-center rounded-2 bg-dark text-white fw-bold" style="width:28px;height:28px;font-size:0.78rem;">PA</span>
           <span>Portal Académico</span>
         </a>
         <button
