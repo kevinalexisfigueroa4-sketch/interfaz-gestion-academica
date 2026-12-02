@@ -253,7 +253,7 @@ export function openModal({ title, formHtml, submitLabel = 'Guardar', onSubmit }
         <div class="modal-body">${formHtml}</div>
         <div class="modal-footer">
           <button type="button" class="btn btn-outline-secondary btn-sm" data-close-modal>Cancelar</button>
-          <button type="submit" class="btn btn-primary btn-sm" data-submit-modal>${escapeHtml(submitLabel)}</button>
+          <button type="submit" class="btn btn-brand btn-sm" data-submit-modal>${escapeHtml(submitLabel)}</button>
         </div>
       </form>
     </div>

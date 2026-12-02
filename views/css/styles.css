@@ -1,18 +1,18 @@
 /* =========================================================
-   1. PALETA CLARA INSTITUCIONAL (Azul Acero + Gris Piedra)
+   1. PALETA CLARA INSTITUCIONAL (Verde Bosque + Blanco)
    ========================================================= */
 :root {
-  --bg: #f3f4f6;
+  --bg: #f4f5f7;
   --surface: #ffffff;
-  --surface-subtle: #f9fafb;
-  --border: #e5e7eb;
-  --border-strong: #d1d5db;
-  --text: #111827;
-  --text-muted: #4b5563;
-  --accent: #1e3a5f;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --text: #1e293b;
+  --text-muted: #64748b;
+  --accent: #14532d;
+  --accent-hover: #166534;
   --danger: #dc2626;
   --success: #16a34a;
-  --info: #2563eb;
+  --info: #0284c7;
 }
 
 .app-light-body {
@@ -25,23 +25,41 @@
   background-color: var(--accent);
 }
 
+.btn-brand {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.btn-brand:hover {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: #ffffff;
+}
+
 .app-card {
   background-color: var(--surface);
   border: 1px solid var(--border);
+  border-radius: 10px;
 }
 
 .kpi-link {
-  transition: transform 0.15s ease, border-color 0.15s ease;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
 }
 
 .kpi-link:hover {
   transform: translateY(-2px);
   border-color: var(--accent);
+  box-shadow: 0 6px 16px rgba(20, 83, 45, 0.08) !important;
 }
 
 /* =========================================================
    2. TABLAS, ESTADOS Y CARGA
    ========================================================= */
+.table > :not(caption) > * > * {
+  padding: 0.75rem 1rem;
+}
+
 .sort-btn {
   background: none;
   border: 0;
@@ -65,7 +83,7 @@
 }
 
 .state-box {
-  padding: 2rem 1.25rem;
+  padding: 2.25rem 1.25rem;
   text-align: center;
 }
 
@@ -76,7 +94,7 @@
 
 .state-desc {
   color: var(--text-muted);
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   margin-bottom: 0.75rem;
 }
 
@@ -89,7 +107,7 @@
 .skeleton-row {
   height: 2.1rem;
   border-radius: 6px;
-  background: #e5e7eb;
+  background: #e2e8f0;
 }
 
 /* =========================================================
@@ -113,7 +131,7 @@
   overflow-y: auto;
   background: var(--surface);
   border-radius: 10px;
-  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.18);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.18);
   border: 1px solid var(--border-strong);
   pointer-events: auto;
 }
@@ -163,7 +181,7 @@
 .form-field {
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
+  gap: 0.25rem;
 }
 
 .input,
@@ -175,6 +193,13 @@
   background: var(--surface);
   color: var(--text);
   font-size: 0.92rem;
+}
+
+.input:focus,
+.select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 0.2rem rgba(20, 83, 45, 0.15);
 }
 
 .input.is-invalid,

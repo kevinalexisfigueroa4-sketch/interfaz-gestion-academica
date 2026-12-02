@@ -18,7 +18,7 @@
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./views/css/styles.css" />
+    <link rel="stylesheet" href="./views/css/styles.css?v=2" />
   </head>
   <body class="app-light-body min-vh-100 d-flex flex-column">
     <div id="app-header"></div>
@@ -34,12 +34,24 @@
         </div>
       </div>
 
-      <section aria-label="Resumen de módulos">
+      <section aria-label="Módulos activos" class="mb-4">
         <div id="kpi-grid" class="row g-3"></div>
+      </section>
+
+      <section aria-label="Últimos registros">
+        <div class="card app-card shadow-sm">
+          <div class="card-header bg-white border-bottom py-3 px-4 d-flex justify-content-between align-items-center">
+            <h2 class="h6 mb-0 fw-semibold">Últimos programas registrados</h2>
+            <a href="./views/programas.html" class="btn btn-brand btn-sm">
+              <i class="bi bi-plus-lg me-1"></i>Ir a Programas
+            </a>
+          </div>
+          <div id="recent-programs" class="card-body p-0"></div>
+        </div>
       </section>
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script type="module" src="./controllers/dashboard.js"></script>
+    <script type="module" src="./controllers/dashboard.js?v=2"></script>
   </body>
 </html>
