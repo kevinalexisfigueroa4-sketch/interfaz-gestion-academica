@@ -1,5 +1,5 @@
 ﻿<!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-bs-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -18,13 +18,13 @@
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./css/styles.css?v=5" />
+    <link rel="stylesheet" href="./css/styles.css?v=6" />
   </head>
   <body class="app-light-body min-vh-100 d-flex flex-column">
     <div id="app-header"></div>
 
     <main id="main-content" class="container py-4 flex-grow-1">
-      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pb-3 mb-4 border-bottom">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pb-3 mb-4 border-bottom border-secondary-subtle">
         <div class="d-flex align-items-center gap-2">
           <h1 class="h4 fw-semibold mb-0">Programas</h1>
           <span id="records-count" class="badge rounded-pill bg-secondary-subtle text-secondary-emphasis">0 registros</span>
@@ -35,7 +35,7 @@
       </div>
 
       <section class="card app-card shadow-sm">
-        <div class="card-body border-bottom">
+        <div class="card-body border-bottom border-secondary-subtle">
           <div class="row g-2">
             <div class="col-md-6">
               <input id="filter-search" type="search" class="form-control form-control-sm" placeholder="Buscar por nombre o código..." aria-label="Buscar programa" />

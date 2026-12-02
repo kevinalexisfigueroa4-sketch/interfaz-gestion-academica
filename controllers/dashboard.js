@@ -28,12 +28,12 @@ function renderSummary(data) {
       ${stats
         .map(
           (s, idx) => `
-          <div class="col-md-4 ${idx < stats.length - 1 ? 'border-end' : ''}">
-            <a href="${s.href}" class="d-block p-3 p-md-4 text-decoration-none text-dark">
-              <div class="text-muted small mb-1">${escapeHtml(s.label)}</div>
+          <div class="col-md-4 ${idx < stats.length - 1 ? 'border-end border-secondary-subtle' : ''}">
+            <a href="${s.href}" class="d-block p-3 p-md-4 text-decoration-none text-body">
+              <div class="text-body-secondary small mb-1">${escapeHtml(s.label)}</div>
               <div class="d-flex align-items-baseline gap-2">
                 <span class="fs-3 fw-bold lh-1">${escapeHtml(s.total)}</span>
-                <span class="text-muted small">${escapeHtml(s.sub)}</span>
+                <span class="text-body-secondary small">${escapeHtml(s.sub)}</span>
               </div>
             </a>
           </div>
