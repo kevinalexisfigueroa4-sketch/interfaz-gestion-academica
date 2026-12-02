@@ -1,18 +1,18 @@
 /* =========================================================
-   1. PALETA UNIVERSITARIA CLÁSICA (Oxford Blue + Warm Cream)
+   1. TEMA OSCURO STONE + VERDE SALVIA (Sin Azul)
    ========================================================= */
 :root {
-  --bg: #f9f8f6;
-  --surface: #ffffff;
-  --border: #e6e2de;
-  --border-strong: #d4cec7;
-  --text: #2c2a29;
-  --text-muted: #706a63;
-  --accent: #002147;
-  --accent-hover: #1d3557;
-  --danger: #991b1b;
-  --success: #065f46;
-  --info: #1e40af;
+  --bg: #161412;
+  --surface: #211e1b;
+  --border: #38322e;
+  --border-strong: #4a423d;
+  --text: #f5f2ef;
+  --text-muted: #a39e9b;
+  --accent: #8ca38c;
+  --accent-hover: #758e75;
+  --danger: #e06c65;
+  --success: #8ca38c;
+  --info: #d48c6b;
 }
 
 .app-light-body {
@@ -32,13 +32,14 @@ h1, h2, h3, h4, .navbar-brand, th {
 
 .bg-brand {
   background-color: var(--accent) !important;
-  color: #ffffff !important;
+  color: #161412 !important;
 }
 
 .btn-brand {
   background-color: var(--accent);
   border-color: var(--accent);
-  color: #ffffff;
+  color: #161412;
+  font-weight: 600;
 }
 
 .btn-brand:hover {
@@ -58,7 +59,8 @@ h1, h2, h3, h4, .navbar-brand, th {
    ========================================================= */
 .table > :not(caption) > * > * {
   padding: 0.75rem 1rem;
-  border-bottom-color: #f1eeea;
+  border-bottom-color: var(--border);
+  background-color: transparent;
 }
 
 .table thead th {
@@ -66,7 +68,7 @@ h1, h2, h3, h4, .navbar-brand, th {
   text-transform: uppercase;
   letter-spacing: 0.03em;
   color: var(--text-muted);
-  background-color: #faf9f7;
+  background-color: #1b1815;
 }
 
 .sort-btn {
