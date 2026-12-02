@@ -1,0 +1,42 @@
+import { normalizeId } from './utils.js';
+
+export function indexById(items = []) {
+  const map = new Map();
+  for (const item of items) {
+    map.set(normalizeId(item.id), item);
+  }
+  return map;
+}
+
+export function getFullName(person) {
+  if (!person) return 'Desconocido';
+  return `${person.nombres ?? ''} ${person.apellidos ?? ''}`.trim() || 'Sin nombre';
+}
+
+export function resolveAprendices(aprendices = [], programas = []) {
+  const programaMap = indexById(programas);
+  return aprendices.map((aprendiz) => {
+    const programa = aprendiz.programaId
+      ? programaMap.get(normalizeId(aprendiz.programaId))
+      : null;
+    return {
+      ...aprendiz,
+      programaNombre: programa ? programa.nombre : 'Sin programa',
+    };
+  });
+}
+
+export function getDeleteBlockReason(entity, id, collections = {}) {
+  const targetId = normalizeId(id);
+
+  if (entity === 'programas') {
+    const count = (collections.aprendices ?? []).filter(
+      (a) => normalizeId(a.programaId) === targetId
+    ).length;
+    if (count > 0) {
+      return `No se puede eliminar el programa porque tiene ${count} aprendiz(ces) asociado(s).`;
+    }
+  }
+
+  return null;
+}

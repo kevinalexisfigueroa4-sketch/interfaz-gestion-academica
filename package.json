@@ -1,0 +1,13 @@
+{
+  "name": "interfaz-gestion-academica",
+  "version": "1.0.0",
+  "description": "Aplicativo web de gestión académica con arquitectura MVC, json-server y JavaScript modular.",
+  "private": true,
+  "scripts": {
+    "start": "json-server models/db.json --port 3001 --static .",
+    "api": "json-server models/db.json --port 3001"
+  },
+  "dependencies": {
+    "json-server": "^0.17.4"
+  }
+}
