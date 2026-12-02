@@ -1,18 +1,18 @@
 /* =========================================================
-   1. DISEÑO EDITORIAL CLARO (Work Sans + DM Sans)
+   1. PALETA CÁLIDA CLÁSICA (Papel Cálido + Terracota)
    ========================================================= */
 :root {
-  --bg: #f8fafc;
+  --bg: #f5f3ee;
   --surface: #ffffff;
-  --border: #e2e8f0;
-  --border-strong: #cbd5e1;
-  --text: #0f172a;
-  --text-muted: #64748b;
-  --accent: #0f172a;
-  --accent-hover: #1e293b;
-  --danger: #dc2626;
-  --success: #059669;
-  --info: #0284c7;
+  --border: #e7e2d8;
+  --border-strong: #d6cfc2;
+  --text: #292524;
+  --text-muted: #78716c;
+  --accent: #9a3412;
+  --accent-hover: #7c2d12;
+  --danger: #b91c1c;
+  --success: #15803d;
+  --info: #b45309;
 }
 
 .app-light-body {
@@ -28,6 +28,11 @@ h1, h2, h3, h4, .navbar-brand, th {
 .app-topbar {
   background-color: var(--surface);
   border-bottom: 1px solid var(--border);
+}
+
+.bg-brand {
+  background-color: var(--accent) !important;
+  color: #ffffff !important;
 }
 
 .btn-brand {
@@ -53,7 +58,7 @@ h1, h2, h3, h4, .navbar-brand, th {
    ========================================================= */
 .table > :not(caption) > * > * {
   padding: 0.75rem 1rem;
-  border-bottom-color: #f1f5f9;
+  border-bottom-color: #efece6;
 }
 
 .table thead th {
@@ -61,7 +66,7 @@ h1, h2, h3, h4, .navbar-brand, th {
   text-transform: uppercase;
   letter-spacing: 0.03em;
   color: var(--text-muted);
-  background-color: #f8fafc;
+  background-color: #faf8f5;
 }
 
 .sort-btn {
